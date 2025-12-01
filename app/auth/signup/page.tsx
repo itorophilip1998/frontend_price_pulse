@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useAuth } from '@/hooks/use-auth';
 import { GoogleOAuthButton } from '@/components/auth/google-oauth-button';
+import { Logo } from '@/components/auth/logo';
 import Link from 'next/link';
 
 const signupSchema = z
@@ -59,6 +60,10 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-white py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
+        {/* Logo */}
+        <div className="flex justify-center mb-4">
+          <Logo />
+        </div>
         <div>
           <h2 className="mt-6 text-center text-4xl font-extrabold gradient-text">
             Create your account
@@ -77,12 +82,16 @@ export default function SignupPage() {
                 <label htmlFor="firstName" className="sr-only">
                   First Name
                 </label>
-                <input
-                  {...register('firstName')}
-                  type="text"
-                  className="appearance-none rounded-xl relative block w-full px-5 py-4 text-base border-2 border-gray-200 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
-                  placeholder="First Name"
-                />
+              <input
+                {...register('firstName')}
+                type="text"
+                className="appearance-none rounded-xl relative block w-full px-5 py-4 text-base border-2 border-gray-200 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                placeholder="First Name"
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData('text');
+                  // Allow paste, React Hook Form will handle it
+                }}
+              />
                 {errors.firstName && (
                   <p className="mt-2 text-sm text-red-600">{errors.firstName.message}</p>
                 )}
@@ -91,12 +100,16 @@ export default function SignupPage() {
                 <label htmlFor="lastName" className="sr-only">
                   Last Name
                 </label>
-                <input
-                  {...register('lastName')}
-                  type="text"
-                  className="appearance-none rounded-xl relative block w-full px-5 py-4 text-base border-2 border-gray-200 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
-                  placeholder="Last Name"
-                />
+              <input
+                {...register('lastName')}
+                type="text"
+                className="appearance-none rounded-xl relative block w-full px-5 py-4 text-base border-2 border-gray-200 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
+                placeholder="Last Name"
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData('text');
+                  // Allow paste, React Hook Form will handle it
+                }}
+              />
                 {errors.lastName && (
                   <p className="mt-2 text-sm text-red-600">{errors.lastName.message}</p>
                 )}
@@ -111,6 +124,10 @@ export default function SignupPage() {
                 type="email"
                 className="appearance-none rounded-xl relative block w-full px-5 py-4 text-base border-2 border-gray-200 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
                 placeholder="Email address"
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData('text');
+                  // Allow paste, React Hook Form will handle it
+                }}
               />
               {errors.email && <p className="mt-2 text-sm text-red-600">{errors.email.message}</p>}
             </div>
@@ -123,6 +140,10 @@ export default function SignupPage() {
                 type="password"
                 className="appearance-none rounded-xl relative block w-full px-5 py-4 text-base border-2 border-gray-200 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
                 placeholder="Password"
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData('text');
+                  // Allow paste, React Hook Form will handle it
+                }}
               />
               {errors.password && (
                 <p className="mt-2 text-sm text-red-600">{errors.password.message}</p>
@@ -137,6 +158,10 @@ export default function SignupPage() {
                 type="password"
                 className="appearance-none rounded-xl relative block w-full px-5 py-4 text-base border-2 border-gray-200 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200"
                 placeholder="Confirm Password"
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData('text');
+                  // Allow paste, React Hook Form will handle it
+                }}
               />
               {errors.confirmPassword && (
                 <p className="mt-2 text-sm text-red-600">{errors.confirmPassword.message}</p>

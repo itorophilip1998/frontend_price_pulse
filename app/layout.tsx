@@ -17,6 +17,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "PricePulse AI",
   description: "AI-powered universal shopping aggregator",
+  icons: {
+    icon: '/applogo.png',
+    shortcut: '/applogo.png',
+    apple: '/applogo.png',
+  },
 };
 
 export default function RootLayout({

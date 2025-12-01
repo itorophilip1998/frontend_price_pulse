@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { authAPI } from '@/lib/auth/api';
 import toast from 'react-hot-toast';
 import Link from 'next/link';
+import { Logo } from '@/components/auth/logo';
 
 const forgotPasswordSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -43,6 +44,10 @@ export default function ForgotPasswordPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full space-y-8 text-center">
+          {/* Logo */}
+          <div className="flex justify-center mb-4">
+            <Logo />
+          </div>
           <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-purple-100 to-blue-100">
             <svg
               className="h-8 w-8 text-purple-600"
@@ -73,6 +78,10 @@ export default function ForgotPasswordPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-white py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
+        {/* Logo */}
+        <div className="flex justify-center mb-4">
+          <Logo />
+        </div>
         <div>
           <h2 className="mt-6 text-center text-4xl font-extrabold gradient-text">
             Forgot your password?

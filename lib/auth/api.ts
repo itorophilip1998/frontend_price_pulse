@@ -75,8 +75,18 @@ class AuthAPI {
     return response.data;
   }
 
-  async verifyEmail(token: string): Promise<{ message: string }> {
-    const response = await this.client.post('/verify-email', { token });
+  async verifyEmail(token: string): Promise<{ 
+    message: string; 
+    accessToken?: string; 
+    refreshToken?: string; 
+    user?: any;
+  }> {
+    const response = await this.client.post('/verify-email', { token: token.trim() });
+    return response.data;
+  }
+
+  async resendVerificationEmail(email: string): Promise<{ message: string; verificationExpiresAt?: string }> {
+    const response = await this.client.post('/resend-verification', { email: email.trim() });
     return response.data;
   }
 

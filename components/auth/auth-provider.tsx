@@ -51,7 +51,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
         const response = await authAPI.signup(data);
         // Signup doesn't return tokens, user needs to verify email
         toast.success(response.message || 'Account created! Please check your email to verify.');
-        router.push('/auth/verify-email');
+        // Pass email to verify-email page
+        router.push(`/auth/verify-email?email=${encodeURIComponent(data.email)}`);
       } catch (error: any) {
         const message = error.response?.data?.message || 'Failed to create account';
         toast.error(message);

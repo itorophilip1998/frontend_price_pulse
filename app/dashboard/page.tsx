@@ -2,6 +2,7 @@
 
 import { ProtectedRoute } from '@/components/auth/protected-route';
 import { useAuth } from '@/hooks/use-auth';
+import { Logo } from '@/components/auth/logo';
 
 function DashboardContent() {
   const { user, signout } = useAuth();
@@ -12,7 +13,7 @@ function DashboardContent() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex items-center">
-              <h1 className="text-2xl font-bold gradient-text">PricePulse AI</h1>
+              <Logo />
             </div>
             <div className="flex items-center gap-4">
               <span className="text-base text-gray-700">{user?.email}</span>
