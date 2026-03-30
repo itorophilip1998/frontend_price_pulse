@@ -9,7 +9,7 @@ const adminRoutes = ['/admin'];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const token = request.cookies.get('accessToken')?.value;
+  const token = request.cookies.get('access_token')?.value;
 
   // Allow public routes
   if (publicRoutes.some((route) => pathname.startsWith(route))) {

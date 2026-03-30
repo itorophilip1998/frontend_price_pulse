@@ -121,6 +121,24 @@ function MarketplaceContent() {
               >
                 Dashboard
               </Link>
+              <Link
+                href="/orders"
+                className="text-base font-medium text-gray-700 hover:text-purple-600 transition-colors"
+              >
+                Orders
+              </Link>
+              <Link
+                href="/cart"
+                className="text-base font-medium text-gray-700 hover:text-purple-600 transition-colors"
+              >
+                Cart
+              </Link>
+              <Link
+                href="/wallet"
+                className="text-base font-medium text-gray-700 hover:text-purple-600 transition-colors"
+              >
+                Wallet
+              </Link>
               <span className="text-base text-gray-500">{user?.email}</span>
               <button
                 onClick={signout}

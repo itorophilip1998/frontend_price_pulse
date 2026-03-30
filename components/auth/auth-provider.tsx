@@ -70,7 +70,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
         tokenStorage.setUser(response.user);
         setUser(response.user);
         toast.success('Signed in successfully!');
-        router.push('/dashboard');
+        // Defer redirect so React commits state before dashboard reads context
+        setTimeout(() => router.push('/dashboard'), 0);
       } catch (error: any) {
         const message = error.response?.data?.message || 'Failed to sign in';
         toast.error(message);
